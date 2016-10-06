@@ -1,12 +1,14 @@
 # Contents
 
-- [[Can't start the LDM|#can't start]]
+- [[Can't start the LDM|#start]]
 - The LDM isn't logging
 - The LDM isn't receiving data
 - The LDM suddenly disappears on an RHEL/CentOS system
 - `ldmadmin scour` takes too long on an XFS file-system
 
-<a name="can't start"/>
+***
+
+<a name="start"/>
 If the LDM won't start, then it should log the reason why. Check the LDM log file.
 If that is inconclusive, then start the LDM in interactive mode by explicitly telling it to log to the standard error stream via the -l option. Execute the command
 
