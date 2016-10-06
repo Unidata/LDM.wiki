@@ -39,8 +39,9 @@ Verify that the disk partition that contains the LDM log file isn't full:
 
 If it's full, then purge stuff.
 
-If the script `~/bin/refresh_logging` doesn't exist or simply executes the utility `hupsyslog(1)`, then
-verify that the system logging daemon is running via the command
+If the script `~/bin/refresh_logging` exists and doesn't simply execute the utility `hupsyslog(1)`, then logging should now work; otherwise, continue.
+
+Verify that the system logging daemon is running via the command
 
     ps -ef | grep syslog
 
