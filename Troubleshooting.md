@@ -126,7 +126,7 @@ The OOM killer can be completely disabled with the following commands. This is n
     sysctl vm.overcommit_memory=2
     echo "vm.overcommit_memory=2" >> /etc/sysctl.conf
 
-## <a name="scour">ldmadmin scour takes too long on an XFS file-system
+## <a name="scour">`ldmadmin scour` takes too long on an XFS file-system
 LDM user Daryl Herzmann encountered this problem. As he explained it
 > Please, I don't wish to start a war regarding which filesystem is the best here... If you have used XFS (now default filesystem in RHEL7) in the past, you may have suffered from very poor performance with IO related to small files. For me and LDM, this would rear its very ugly head when I wished to `ldmadmin scour` the `/data/ folder`. It would take 4+ hours to scour out a days worth of NEXRAD III files. If you looked at output like `sysstat`, you would see the process at 100% iowait. I created a thread about this on the redhat community forums[1] and was kindly responded to by one of the XFS developers, Eric Sandeen. He wrote the following:
 >> This is because your xfs filesystem does not store the filetype in the directory, and so every inode in the tree must be stat'd (read) to determine the filetype when you use the `-type f` qualifier. This is much slower than just reading directory information. In RHEL7.3, mkfs.xfs will enable filetypes by default. You can do so today with `mkfs.xfs -n ftype=1`.
