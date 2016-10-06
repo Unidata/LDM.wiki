@@ -1,6 +1,6 @@
 # Contents
 
-- [[Can't start the LDM|#start]]
+- [Can't start the LDM](#start)
 - The LDM isn't logging
 - The LDM isn't receiving data
 - The LDM suddenly disappears on an RHEL/CentOS system
