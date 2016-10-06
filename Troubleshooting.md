@@ -8,7 +8,7 @@
 
 ***
 
-<a name="start"/>
+## <a name="start">Can't start the LDM</a>
 If the LDM won't start, then it should log the reason why. Check the LDM log file.
 If that is inconclusive, then start the LDM in interactive mode by explicitly telling it to log to the standard error stream via the -l option. Execute the command
 
