@@ -1,4 +1,4 @@
-The script for starting the LDM at boot-time that's in the LDM package documentation is useless on a system that uses `systemd(8)` (e.g., CentOS 7). Here's a `systemd(8)` configuration-file for the LDM. Install it as file `/etc/systemd/system/ldm.service`.
+The script for starting the LDM at boot-time that's in the LDM package's documentation is useless on a system that uses `systemd(8)` (e.g., CentOS 7). Here's a `systemd(8)` configuration-file for the LDM. Install it as file `/etc/systemd/system/ldm.service`.
 
     [Unit]
     Description=Unidata Local Data Manager
@@ -16,3 +16,5 @@ The script for starting the LDM at boot-time that's in the LDM package documenta
     
     [Install]
     WantedBy=multi-user.target
+
+Note that this configuration-file can be modified to invoke a boot-time script that's similar to the one in the LDM package's documentation rather than re-creating the product-queue and executing `ldmadmin start`. You should do this if you want the product-queue to persist between system reboots.
