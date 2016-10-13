@@ -17,4 +17,4 @@ The script for starting the LDM at boot-time that's in the LDM package's documen
     [Install]
     WantedBy=multi-user.target
 
-Note that this configuration-file can be modified to invoke a boot-time script that's similar to the one in the LDM package's documentation rather than re-creating the product-queue and executing `ldmadmin start`. You should do this if you want the product-queue to persist between system reboots.
+Note that this configuration-file can be modified to invoke a boot-time script that's similar to the one in the LDM package's documentation rather than re-creating the product-queue and executing `ldmadmin start`. You should do this if you want the product-queue to persist between system reboots. Do *not*, however, install the boot-time script in `$LDMHOME/bin` because that directory will be re-created by the next update. We recommend installing it in the directory `$LDMHOME/util`.
