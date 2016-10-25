@@ -58,6 +58,8 @@ Determine the veracity of the following:
 
 If any of the above are false, then execute the command — as root — `make root-actions` in the top-level LDM source-directory.
 
+Stop and restart the system logging daemon and retry the `ulogger` command.
+
 If the operating system has SELINUX, verify that it is disabled or in permissive mode:
 
     getenforce
