@@ -1,6 +1,7 @@
 # Contents
 
 - [Can't start the LDM](#start)
+- [The LDM server terminates after executing its configuration-file](#config-file)
 - [The LDM isn't logging](#logging)
 - [The LDM isn't receiving data](#receiving)
 - [The LDM suddenly disappears on an RHEL/CentOS system](#oom)
@@ -15,6 +16,11 @@ If that is inconclusive, then start the LDM in interactive mode by explicitly te
     ldmd -l- [-v]
 
 This will prevent the LDM from daemonizing itself and it will log directly to the terminal. The running LDM can be stopped by typing `^C` (control-C).
+
+## <a name="config-file">The LDM server terminates after executing its configuration-file</a>
+This could be caused by
+- An effectively empty configuration-file
+- A commented-out `ALLOW` entry for `localhost` and `127.0.0.1`
 
 ## <a name="logging">The LDM isn't logging</a>
 Verify that logging doesn't occur with the commands
